@@ -1,122 +1,191 @@
-[![QA Automation CI](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/workflows/qa-tests.yml)
 # QA Automation Portfolio | A. Kanimozhi
 
-**Python · Playwright · Pytest · Selenium · UI Regression Testing**
+[![QA Automation CI](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/workflows/qa-tests.yml)
 
-This is an **independent public-demo practice project**, created to demonstrate QA automation techniques for remote QA roles. It is **not** a repository of employer-owned code and does not claim to reproduce any confidential healthcare or Namostute application.
+## Project Overview
 
-## Demo application
+A QA Automation Portfolio demonstrating hands-on experience in UI Automation, REST API Testing, regression testing, CI/CD integration, and automated test reporting.
 
-[Swag Labs / SauceDemo](https://www.saucedemo.com/) — public demonstration store. Public test credentials displayed by the site: `standard_user` / `secret_sauce`.
+This independent portfolio uses publicly available demo applications and does not contain confidential client data or employer-owned code.
 
-## Repository structure
+## Technology Stack
+
+| Category | Tools |
+|---|---|
+| Programming Language | Python |
+| UI Automation | Playwright, Selenium WebDriver |
+| Test Framework | Pytest |
+| API Testing | Postman, Newman |
+| Design Pattern | Page Object Model (POM) |
+| Version Control | Git, GitHub |
+| CI/CD | GitHub Actions |
+| Reporting | Pytest HTML, Newman HTML |
+
+## Applications Under Test
+
+- UI Testing: [SauceDemo](https://www.saucedemo.com/)
+- API Testing: [JSONPlaceholder](https://jsonplaceholder.typicode.com/)
+
+## UI Automation Coverage
+
+- Valid login
+- Negative login scenarios
+- Input validation
+- Shopping cart regression testing
+- Selenium login smoke testing
+- Expected result validation using assertions
+
+## REST API Automation Coverage
+
+| Method | Test Scenario |
+|---|---|
+| GET | Retrieve a valid user |
+| GET | Validate invalid user response (404) |
+| POST | Create a new post |
+| PUT | Update an existing post |
+| DELETE | Delete a post |
+
+JSONPlaceholder simulates write operations without permanently modifying server data.
+
+## Verified Test Execution Results
+
+| Execution | Results | Status |
+|---|---|---|
+| Local Python UI Tests | 6 tests passed | PASS |
+| GitHub Actions - Playwright | 5 tests passed | PASS |
+| Postman Collection Runner | 5 requests, 11 assertions passed | PASS |
+| Newman API Automation - CI | 5 requests, 11 assertions passed | PASS |
+
+### Verified GitHub Actions Run #11
+
+- Commit: `18c1fc4`
+- Status: SUCCESS
+- Playwright: 5 passed, 0 failed
+- Newman: 11 assertions passed, 0 failed
+- Both HTML reports generated and uploaded as workflow artifacts
+
+[View Verified CI Execution](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/runs/45020749944)
+
+Selenium was executed locally and was not included in the verified CI run.
+
+## Repository Structure
 
 ```text
-pages/                    Playwright page object
- tests/                   Playwright and Selenium test cases
- docs/                    Test plan and test-case catalog
- .github/workflows/       GitHub Actions Playwright workflow
- requirements.txt         Python dependencies
- pytest.ini               Markers and HTML report configuration
+.github/workflows/    GitHub Actions CI workflow
+pages/                Page Object Model
+tests/                Playwright and Selenium tests
+docs/                 Test documentation
+reports/              Generated local test reports
+requirements.txt      Python dependencies
+pytest.ini            Pytest configuration
+README.md             Project documentation
 ```
 
-## Windows setup
+API Collection:
 
-1. Install Python 3.11 or 3.12 and Google Chrome.
-2. Open PowerShell in this repository directory.
-3. Run:
+[REST_API_Automation.postman_collection.json](REST_API_Automation.postman_collection.json)
+
+## Installation and Setup
+
+Requirements:
+
+- Python 3.11 or 3.12
+- Google Chrome
+- Node.js and npm for Newman
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m playwright install chromium
+```
+
+If PowerShell blocks activation, use `.venv\Scripts\python.exe` instead of `python`.
+
+## Execute UI Automation Tests
+
+Playwright:
+
+```powershell
 python -m pytest -m playwright
 ```
 
-If PowerShell blocks activation, use `.venv\Scripts\python.exe` instead of `python` in subsequent commands.
-
-## Run Selenium tests
-
-Selenium Manager normally resolves the ChromeDriver automatically when Chrome and internet access are available.
+Selenium:
 
 ```powershell
 python -m pytest -m selenium
 ```
 
-## Run all tests
+All UI tests:
 
 ```powershell
 python -m pytest
 ```
 
-## Report
+## Execute API Automation Tests
 
-Open `reports/report.html` after a test run. This file is generated by pytest-html, and `reports/` is gitignored. **No tests are represented as executed or passing until actually run.**
+Install Newman and its HTML reporter:
 
-## CI
-### Verified Automation Test Results
+```powershell
+npm install -g newman newman-reporter-html
+```
 
-| Execution Environment | Test Results | Status |
-|---|---|---|
-| Windows Local (Python 3.14) | 6 passed | PASS |
-| GitHub Actions CI (Linux, Python 3.12) | 5 passed, 1 deselected (Selenium) | PASS |
+Run the Postman collection:
 
-- Frameworks: Playwright, Selenium, Pytest
-- CI execution: GitHub Actions
-- Evidence: Pytest HTML report generated and uploaded as a GitHub Actions artifact
-- Note: The CI workflow runs Playwright tests only; the Selenium test was not executed in CI.
+```powershell
+newman run REST_API_Automation.postman_collection.json
+```
 
-Push this project to GitHub on the `main` branch. GitHub Actions will attempt Playwright tests on pushes and pull requests; the workflow can also be launched manually. Review the Actions run status and downloadable HTML report artifact for actual results.
+Generate an HTML report:
 
-## Quality practices demonstrated
+```powershell
+New-Item -ItemType Directory -Force reports
+newman run REST_API_Automation.postman_collection.json -r cli,html --reporter-html-export reports/newman-report.html
+```
 
-- Page Object Model (POM) for reusable login actions
-- Positive, negative, validation, and cart regression scenarios
-- Explicit waits/assertions, pytest markers, teardown
-- HTML reporting and GitHub Actions CI for Playwright
-- Separate Selenium smoke test
+## Test Reporting
 
-## Limitations
+- Local Pytest HTML report: `reports/report.html`
+- Local Newman HTML report: `reports/newman-report.html` when using the command above
+- CI Playwright HTML report artifact
+- CI Newman HTML report artifact
 
-Third-party demo UI may change. Selenium test requires local Chrome/ChromeDriver support. No sensitive patient data or private client artifacts are included.
+## CI/CD Integration
 
-## Suggested next improvements
+GitHub Actions automates Playwright UI testing and Newman REST API testing.
 
-Add screenshot-on-failure hooks, cross-browser matrix, environment configuration, and an API test suite using a public test API. Record real execution evidence before describing test results in applications.
-## REST API Automation Testing – Postman
+The workflow supports automated execution on configured GitHub events and provides downloadable HTML test reports.
 
-**API:** JSONPlaceholder (Public Demo API)
+## QA Practices Demonstrated
 
-**Tools:** Postman, JavaScript Assertions, Collection Runner
+- Page Object Model
+- Reusable test scripts
+- Positive and negative testing
+- Functional and regression testing
+- Assertions and expected result validation
+- Pytest markers and teardown
+- Automated test execution and reporting
+- CI/CD integration
 
-### API Test Coverage
+## Limitations and Future Enhancements
 
-- GET User by ID – Positive Test
-- GET User by ID – Negative Test (404 validation)
-- POST Create New Post – Positive Test
-- PUT Update Post – Positive Test
-- DELETE Post – Positive Test
+- Third-party demo applications may change.
+- Selenium execution requires local Chrome support.
+- Add cross-browser test coverage.
+- Enhance screenshot-on-failure reporting.
+- Improve environment configuration and test data management.
+- Expand UI and API regression coverage.
 
-### Verified Postman Collection Runner Results
+## About Me
 
-| Metric | Result |
-|---|---|
-| API Requests | 5 |
-| Assertions Passed | 11 |
-| Assertions Failed | 0 |
-| Iterations | 1 |
-| Execution | Postman Collection Runner (Local) |
+A. Kanimozhi
 
-**Collection File:** [REST_API_Automation.postman_collection.json](REST_API_Automation.postman_collection.json)
+QA Automation Engineer with 4+ years of professional software testing experience.
 
+Interested in QA Automation, Software Testing, API Testing, and Software Quality Assurance opportunities.
 
-**CI/CD Integration:** Playwright UI automation and Postman REST API automation are integrated into GitHub Actions.
+## Connect With Me
 
-**Latest Verified CI Run:** #11 | Commit: `18c1fc4` | Status: SUCCESS
+- [LinkedIn Profile](https://www.linkedin.com/in/kanimozhi-qa-automation)
+- [GitHub Profile](https://github.com/AKanimozhi-QA-Automation)
 
-- **Playwright UI Tests:** 5 Passed, 0 Failed
-- **Newman API Tests:** 5 Requests, 11 Assertions Passed, 0 Failed
-- **HTML Reports:** Both Playwright and Newman HTML reports are generated and uploaded as GitHub Actions artifacts.
-
-[View Successful GitHub Actions Run #11](https://github.com/AKanimozhi-QA-Automation/QA-Automation-Portfolio/actions/runs/45020749944)
